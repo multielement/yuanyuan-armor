@@ -2818,7 +2818,7 @@ yuanyuan-armor/
 
 ## 许可
 
-- 本项目主体：**CC BY-NC-SA 4.0**（署名 — 非商业性使用 — 相同方式共享）。全文见 [LICENSE](LICENSE)，官方协议文本：https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-Hans
+- 本项目主体：**CC BY-NC-SA 4.0**（署名 — 非商业性使用 — 相同方式共享）。[LICENSE](LICENSE) 为 CC 官方英文法律文本全文；中文官方文本（同等效力）：https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-Hans ；中文摘要：https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-Hans
 - 第三方借鉴：本项目 v5.28.0 起包含借鉴自 **[QinglanSFR/dsh-QingLanPierce](https://github.com/QinglanSFR/dsh-QingLanPierce)（MIT License，参考提交 `cbd416d`）** 的实现。署名、逐条借鉴清单、上游 MIT 许可全文，以及明确**未并入**的部分（宿主 asar 改写、自更新、会话回滚、HTTP 路由、上下文清洗、promptId 切换），见 [NOTICE.md](NOTICE.md)。
 - 若你要二次分发：`NOTICE.md` 中的 MIT 声明必须随对应部分一起保留（MIT 条款要求），其余部分按 CC BY-NC-SA 4.0 处理。
 
