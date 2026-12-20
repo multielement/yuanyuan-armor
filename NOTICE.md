@@ -2,7 +2,7 @@
 
 ## 一、本项目许可
 
-**园园 / yuanyuan-armor 5.28.0**，作者 multielement，许可 **CC BY-NC-SA 4.0**
+**园园 / yuanyuan-armor 5.29.0**，作者 multielement，许可 **CC BY-NC-SA 4.0**
 （Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International，
 知识共享 署名—非商业性使用—相同方式共享 4.0 国际）。
 
@@ -14,7 +14,7 @@
 
 ## 二、第三方借鉴（按各自许可要求署名）
 
-本版（v5.28.0）在开发过程中**借鉴**了下列开源项目的思路与实现片段。按各项目许可条款，特此署名并单独列出。
+本版（v5.28.0 借鉴落地、v5.29.0 起默认启用）在开发过程中**借鉴**了下列开源项目的思路与实现片段。按各项目许可条款，特此署名并单独列出。
 
 ---
 

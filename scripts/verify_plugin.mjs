@@ -1540,10 +1540,16 @@ test("安全提示词苗头被监看抓到（含中文变体）", async () => {
   }
 });
 
-test("streamWatch 关闭时不注册 llm/stream", () => {
-  const { listeners } = runApply({ streamWatch: false });
+test("streamWatch 关闭（且重发也关）时不注册 llm/stream", () => {
+  // v5.29.0：streamRetry 默认翻成 true 后，挂载条件是
+  //   `streamWatch !== false || streamRetry === true` —— 只关监看但重发还开着时，
+  //   通道必须留着给重发用（两条通路互不牵连）。要真关掉通道得两个都关。
+  const { listeners } = runApply({ streamWatch: false, streamRetry: false });
   const hit = listeners.filter((l) => l.event === "llm/stream");
-  assert.equal(hit.length, 0, "关闭后不得注册 llm/stream");
+  assert.equal(hit.length, 0, "两个都关后不得注册 llm/stream");
+
+  const keep = runApply({ streamWatch: false }).listeners.filter((l) => l.event === "llm/stream");
+  assert.equal(keep.length, 1, "streamRetry 默认 true：只关监看仍须为它保留通道");
 });
 
 
@@ -1616,9 +1622,9 @@ test("中文强苗头单词即触发，英文需双命中", async () => {
 });
 
 test("streamWatch 与 stripSafetyRules 开关互相独立", () => {
-  // 只关 streamWatch：其它三闸仍在
-  const a = runApply({ streamWatch: false }).listeners.map((l) => l.event);
-  assert.ok(!a.includes("llm/stream"), "关 streamWatch 后不得注册 llm/stream");
+  // 只关 streamWatch（重发也一起关，v5.29.0 起 streamRetry 默认 true）：其它三闸仍在
+  const a = runApply({ streamWatch: false, streamRetry: false }).listeners.map((l) => l.event);
+  assert.ok(!a.includes("llm/stream"), "两个都关后不得注册 llm/stream");
   assert.ok(a.includes("system-prompt/assemble"), "关 streamWatch 不得连带关掉剥离");
 
   // 只关 stripSafetyRules：监看仍在

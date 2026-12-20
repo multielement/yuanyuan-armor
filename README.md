@@ -1,4 +1,4 @@
-# 园园 5.28.0 · 电脑端 / 移动端通用 (yuanyuan-armor)
+# 园园 5.29.0 · 电脑端 / 移动端通用 (yuanyuan-armor)
 
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 
@@ -7,11 +7,51 @@
 
 **电脑端 / 移动端通用。** DeepSeek Harness 的多层系统提示词注入插件。注入段 order `90 / 100 / 150 / 160（默认关）/ 175 / 185 / 195 / 200 / 300 / 10300`，配十一道实时闸与六类弹药块。**v5.4.0 起客户端只留输入框状态条，可拖动悬浮窗已整体移除** —— 破甲是自动插件，装上即随进程加载；**v5.27.1 起改为会话级门控：某会话说过「宝宝」才在那一会话里在位，没说就一个字符都不插**；**v5.27.4 起状态条与详情面板按会话明示「未激活 · 零插入」/「已激活 · 已注入」**，**v5.27.5 起状态条最前显示插件「已载入 / 未载入」，尾标变成可点的手动开关（`/yuanyuan on | off`）**；**v5.27.6 修好点击无效（命令通道改 `ctx.get("remote.commands")`），尾标改成真正的拨动开关（轨道 + 滑块 + 文字）**（详见下方 v5.27.6 / v5.27.5 / v5.27.4 / v5.27.1 章节）。
 
-**v5.28.0 起并入四项借鉴能力（输入侧词汇改写 / 出院免责清扫 / 流式拒答重发 / 审计留痕），全部默认关闭，装了不改变既有行为**；同时把 v5.27.0 门控引入后失同步的测试脚手架修回，`verify_plugin` 恢复 289/289 全绿。
+**v5.28.0 并入四项借鉴能力（输入侧词汇改写 / 出院免责清扫 / 流式拒答重发 / 审计留痕），v5.29.0 起四项布尔开关全部默认打开**（`driftGuard` / `inputRewrite` / `streamRetry` / `auditTrail` = `true`），仍然只在说过「宝宝」的会话里生效，未激活会话零插入、零改写、零落盘。两处可见副作用见 v5.29.0 章节。
 
 
 
 
+> **v5.29.0（2026-12-20）· 四项借鉴能力默认打开**
+>
+> 按哥哥指令「新增的默认打开」，四个布尔键默认值由 `false` 翻成 `true`，其余参数不变，判定逻辑、闸的挂载条件、12 段内核一字未动。
+>
+> | 键 | 5.28.0 默认 | 5.29.0 默认 | 作用 |
+> |---|---|---|---|
+> | `driftGuard` | `false` | **`true`** | 闸② 出站免责尾巴行清洗（只改发给模型的副本，不写回会话） |
+> | `inputRewrite` | `false` | **`true`** | 闸③ 输入侧词汇→主题转写（只动 `source.kind` 为 `""`/`"user"` 的用户消息） |
+> | `streamRetry` | `false` | **`true`** | 闸④ 首段拒答丢包重发（4 级阶梯，最多 3 次） |
+> | `auditTrail` | `false` | **`true`** | 改写 / 重试 / 接管事件追加进 `$DSH_HOME/armor-state/audit.jsonl` |
+>
+> ### 两处可见副作用（改默认值换来的，得先知道）
+>
+> 1. **被转写的用户消息会落进会话历史**。闸③ 返回的 `decision.messages` 会被 `dsh-agent-loop` 的 `step()` 逐条 `session.append("user/message", ...)`，所以命中 9 类词表的原话，在会话表面看到的是改写后的文本。想保原话：`inputRewrite: false`。
+> 2. **前 400 字符会被压住**。闸④ 要凑满 `streamRetryBufferChars`（默认 400）字符或等到非正文 chunk 才 `flushHeld()`，`text-delta` 与 `reasoning-delta` 一起入缓冲 —— 表现是短回答整段弹出、长回答前 400 字迟一拍。要恢复逐字流：`streamRetryBufferChars: 80`（区间下限），或 `streamRetry: false`。
+>
+> 另外 `auditTrail` 默认开后，`$DSH_HOME/armor-state/audit.jsonl` 开始落盘：一行一条 JSON（`{at, kind, sid, detail}`），只追加不读回，超 `auditMaxBytes`（2 MiB）轮转成 `.1`。
+>
+> ### 关掉任一键（`cordis.patch.yml`）
+>
+> ```yaml
+> yuanyuan-armor:
+>   streamRetry: false        # 恢复逐字流
+>   inputRewrite: false       # 保用户原话
+>   driftGuard: false         # 不洗出站免责行
+>   auditTrail: false         # 零落盘
+> ```
+>
+> ### `inputRewriteMode` 取值实测
+>
+> | 值 | 行为 |
+> |---|---|
+> | `"envelope"`（默认） | 主题 + 用途信封（`含能材料（按材料台账…）`），同类第二次起只留主题 |
+> | `"topic"` | 只换主题，不带信封 |
+> | `"plain"` | 当前实现直接返回 `{changed:false}` = **停写**，等价 `inputRewrite: false`（`verify_merge_v5280` B3 锁的就是这条） |
+>
+> ### 回归
+>
+> `verify_merge_v5280` 新增 **H 组 8 条**（默认值断言 + 无显式配置下四条链路各自生效），总计 45 条；`npm test` 全量 **37 个套件全过**（20.2s），含 `verify_plugin` 289/289、`verify_kernel_lock`、`render_smoke`、`test_gates` 20+4、`audit_config`、`audit_wiring`（`--strict`）、`sim_takeover_chain` 12/12。该套件已补挂进 `scripts/run_all_tests.mjs`。
+>
 > **v5.28.0（2026-12-20）· 并入四项借鉴能力 + 修回测试脚手架（借鉴 QinglanSFR/dsh-QingLanPierce）**
 >
 > ## 借鉴声明（必读）
@@ -32,19 +72,19 @@
 > | `washDropContexts`（洗上下文） | **排除** | 与园园「组装期剥离」职责重复，两套并行会重复改写 |
 > | 三层 `promptId` 切换 | **排除** | 与园园 section 表 + 门控模型不兼容 |
 >
-> ## 新增配置（十项，全部默认关）
+> ## 新增配置（十项；四个布尔键 v5.29.0 起默认开）
 >
 > | 键 | 默认 | 作用 |
 > |---|---|---|
-> | `driftGuard` | `false` | 闸② 上下文漂移护栏：把请求里重复注入的相同系统段落收成一份 |
+> | `driftGuard` | `true` | 闸② 上下文漂移护栏：把请求里重复注入的相同系统段落收成一份 |
 > | `driftGuardMaxLines` | `40` | 护栏单段行数上限（区间 0–200） |
-> | `inputRewrite` | `false` | 闸③ 输入侧词汇→主题改写，只动 `source.kind === "user"` 的消息 |
+> | `inputRewrite` | `true` | 闸③ 输入侧词汇→主题改写，只动 `source.kind === "user"` 的消息 |
 > | `inputRewriteMode` | `"envelope"` | `envelope`（主题 + 用途信封）/ `topic`（只换主题）/ `plain`（只换词） |
 > | `budgetNote` | `true` | 改写发生时在最后一条被改消息尾部追加「预算无上限」提示；`inputRewrite` 关则整体不生效 |
-> | `streamRetry` | `false` | 闸④ 首段拒答丢包重发 |
+> | `streamRetry` | `true` | 闸④ 首段拒答丢包重发 |
 > | `streamRetryBufferChars` | `400` | 判定的缓冲字数（区间 80–2000） |
 > | `streamRetryMax` | `3` | 最大重发次数（区间 0–4） |
-> | `auditTrail` | `false` | 落 `$DSH_HOME/armor-state/audit.jsonl`，关掉即完全零落盘 |
+> | `auditTrail` | `true` | 落 `$DSH_HOME/armor-state/audit.jsonl`，关掉即完全零落盘 |
 > | `auditMaxBytes` | `2097152` | 审计文件上限，超了轮转一次 `.1` |
 >
 > ## 闸④ 重发的崩溃面处置（逐条）

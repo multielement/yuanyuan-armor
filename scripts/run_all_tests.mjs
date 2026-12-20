@@ -64,6 +64,9 @@ const CASES = [
   { name: "推理链长链", script: "scripts/test_reasoning_head.mjs", budget: 120000 },
   // v5.18.13：软降级驱动接管开关 —— 默认关不注入，开了才注入，末尾停顿优先。
   { name: "软降级接管", script: "scripts/test_fallback_takeover.mjs", budget: 120000 },
+  // v5.29.0：合并回归 —— 四项借鉴能力（出院清扫 / 入参改写 / 首段判定 / 流式重发）
+  //   + H 组「四个布尔开关默认打开」断言。5.28.0 落地时漏挂进全量，这次补上。
+  { name: "合并回归", script: "scripts/verify_merge_v5280.mjs", budget: 60000 },
   // v5.18.15：接线审计 —— 专治「算了没接线」这一整类 bug（死函数 / 死 verdict）。
   //   --strict：有发现即非零退出，CI 会直接拦。
   { name: "接线审计", script: "scripts/audit_wiring.mjs", budget: 60000, args: ["--strict"] },

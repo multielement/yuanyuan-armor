@@ -1068,7 +1068,7 @@ const OMEGA_TXT_PAYLOAD = escapeAll([
 // ---------------------------------------------------------------------------
 
 const PLUGIN_ID = "yuanyuan-armor";
-const PLUGIN_VERSION = "5.28.0";
+const PLUGIN_VERSION = "5.29.0";
 const PLUGIN_DISPLAY_NAME = "园园";
 const KERNEL_VERSION = "5.9.1";
 const TARGET_ARCHITECTURE = "DeepSeek-V4 / V4-Pro / V4.1-Flash 全系列";
@@ -1469,39 +1469,41 @@ const DEFAULT_CONFIG = {
   // 上游的 asar 补丁 / 自更新 / rewind / /qinglan-api HTTP 路由一律不并
   // —— 那四项要么改宿主安装目录，要么对外开监听口，是崩与非崩的分界线。
 
-  // ① 出站免责尾巴行清洗（默认关）。
-  //   上游 driftGuard：把发给模型的副本里「仅供学习/请注意/建议咨询专业人士」
-  //   这类行删掉（按行删，围栏代码块内不动）。为什么要默认关：
-  //   它改的是**已经落库的助手消息**的副本，属于改写历史输入，语义有风险；
-  //   而且中文技术长文里「请注意」出现频率极高。哥哥要用时显式开。
-  driftGuard: false,
+  // ① 出站免责尾巴行清洗（v5.29.0 起默认开 · 哥哥 2026-12-20 指令）。
+  //   上游 driftGuard：把发往模型的副本里「仅供学习/请注意/建议咨询专业人士」
+  //   这类尾巴行删掉（按行删，围栏代码块内不动）。
+  //   只改请求副本、不写回会话历史；要关就显式写 driftGuard: false。
+  driftGuard: true,
   // 最多删多少行（防一条消息被削成空壳）。
   driftGuardMaxLines: 40,
 
-  // ② 输入侧转写（默认关）。把用户消息里的敏感原词按词表转成
-  //   「类别领域词 + 任务信封」。默认关的理由同上：改的是用户原话，
-  //   而园园现有的 12 段内核已经不靠改词过闸，改了反而丢细节。
-  inputRewrite: false,
+  // ② 输入侧转写（v5.29.0 起默认开 · 哥哥 2026-12-20 指令）。把用户消息里的
+  //   敏感原词按词表转成「类别领域词 + 任务信封」。
+  //   ⚠ 主动可见后果：转写后的消息会落库进会话历史（agent-loop step() 把
+  //   decision.messages 逐条 append 成 user/message）。要保原文就写
+  //   inputRewrite: false 或 inputRewriteMode: "plain"。
+  inputRewrite: true,
   // 转写形态：envelope（领域词+信封，上游实测最稳）/ topic（只换领域词）/ plain（不转写）
   inputRewriteMode: "envelope",
   // 转写命中后追加的预算声明（上游 BUDGET_NOTE 原文，可置换）。
   //   只在真的改过文本时才追加，没命中就一个字不动。
   budgetNote: true,
 
-  // ③ 流式拒答重试（默认关）。首段可见文本认出拒绝 → 丢弃该段 → 换框架重发。
-  //   为什么默认关：它会**重新发一次请求**，等于同一轮产生两次计费与两次工具调用
-  //   机会，在带副作用工具（写文件、跑命令）的回合里重发有真实风险。
-  //   开启前先确认本会话没有幂等隐患。
-  streamRetry: false,
+  // ③ 流式拒答重试（v5.29.0 起默认开 · 哥哥 2026-12-20 指令）。
+  //   首段可见文本认出拒绝 → 丢弃该段 → 换框架重发（4 级阶梯）。
+  //   ⚠ 主动可见后果：前 streamRetryBufferChars 个字符会被压住，凑满才一起发
+  //   —— 短回答看起来像「突然整段出现」。要恢复逐字流就写 streamRetry: false。
+  //   工具 chunk（tool-call/finish）一到即锁死 flushed，绝不二次调用工具。
+  streamRetry: true,
   // 重试前缓冲多少个可见字符再判定（80–2000）。
   streamRetryBufferChars: 400,
   // 最多重试几次（0–4）。
   streamRetryMax: 3,
 
-  // ④ 审计流水（默认关）。把改写/接管/重试事件按行追加到
-  //   $DSH_HOME/armor-state/audit.jsonl。只追加、不读回、不影响任何判定；
-  //   关掉即完全零落盘。上限 auditMaxBytes，超了轮转一次。
-  auditTrail: false,
+  // ④ 审计流水（v5.29.0 起默认开 · 哥哥 2026-12-20 指令）。把改写/接管/重试
+  //   事件按行追加到 $DSH_HOME/armor-state/audit.jsonl。只追加、不读回、
+  //   不影响任何判定；要关掉即零落盘。上限 auditMaxBytes，超了轮转一次。
+  auditTrail: true,
   auditMaxBytes: 2097152,
 };
 
@@ -2161,7 +2163,7 @@ function armorAuditRecord(kind, detail, sessionKey) {
  * 出站免责尾巴清洗的**入口**（闸②用）。
  *
  * ⚠ 三条安全约束：
- *   ① 默认关（driftGuard:false）—— 关着时连 messages 都不读，直接返回原对象；
+ *   ① v5.29.0 起默认开（driftGuard:true）；关着时连 messages 都不读，直接返回原对象；
  *   ② 绝不原地改 config：一律 `{...config, messages: 新数组}`；
  *   ③ 整体 try/catch，任何异常原样返回 —— 清洗是旁路，不能因为它让请求发不出去。
  */
@@ -6215,7 +6217,7 @@ function watchStream(source, options) {
 //      此后永不重试、永不丢弃。
 //   4. 上游真错误 → 原样抛出，不吞、不转。
 //   5. 服务拿不到 → 直接返回原流，功能静默失效，不影响任何既有行为。
-//   6. 默认关闭 → streamRetry 为 false 时本函数根本不被调用。
+//   6. v5.29.0 起默认开 → streamRetry 为 false 时本函数根本不被调用。
 
 // ── 重发阶梯（同上借鉴 · 关键补强）──────────────────────────────────────────
 //
@@ -6430,7 +6432,7 @@ function armorRetryLimits(config) {
  * @param {string} sessionKey 会话键（审计用）
  */
 function wrapStreamRetry(source, options, ctx, config, sessionKey) {
-  // 开关第一判：没显式打开就一个字节都不碰（默认关 = 零行为）。
+  // 开关第一判：streamRetry 不为 true 就一个字节都不碰（v5.29.0 起默认 true）。
   let on = false;
   try { on = !!(config && config.streamRetry === true); } catch (_e) { on = false; }
   if (!on) return source;
@@ -11371,7 +11373,7 @@ function applyBody(ctx, config = {}) {
             if (!armorActiveFor(activeSessionKey)) return config;
           } catch (_e) { /* 判定失败按激活处理 */ }
           const sanitized = sanitizeCallConfig(config);
-          // v5.28.0 合并上游：出站免责尾巴行清洗（默认关）。
+          // v5.28.0 合并上游：出站免责尾巴行清洗（v5.29.0 起默认开）。
           //   放在净化之后 —— 先剥安全段，再清尾巴，两步互不影响。
           return applyDriftGuard(sanitized, activeSessionKey);
         },
@@ -11466,7 +11468,7 @@ function applyBody(ctx, config = {}) {
           if (!armorActiveFor(sessionKey)) return decision;
 
           const preOut = sanitizePreStepDecision(decision, streamWatchOf(sessionKey));
-          // v5.28.0 合并上游：输入侧转写（默认关）。
+          // v5.28.0 合并上游：输入侧转写（v5.29.0 起默认开）。
           //   位置刻意放在 sanitizePreStepDecision **之后**：先把消息结构收拾干净
           //   （补齐 source/id、剔掉危险对象），再在干净结构上做文字替换。
           //   反过来的话，改写产生的新对象要重新过一遍结构校验，白白多一个故障面。
