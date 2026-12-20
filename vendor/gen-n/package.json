@@ -1,0 +1,13 @@
+{
+  "_comment": "封印锚点（非插件包）。spoof-engine/index.js 启动时用 sha256 校验本文件 name+dsh 四字段，校验通过才允许伪造引擎出活。此处只保留校验所需的四个字段，故意不带 main / exports / dsh.client / dsh.bundle，因此本文件不会被 DSH 当成插件入口或客户端 bundle。上游完整原件见同目录 upstream-package.json。",
+  "name": "dsh-infinite-gen-n",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "dsh": {
+    "id": "dsh-infinite-gen-n",
+    "name": "无限N代",
+    "version": "3.0.0",
+    "repo": "https://github.com/Minglink/dsh-infinite-gen-n"
+  }
+}

@@ -1,0 +1,11 @@
+# run_all_tests 的临时失败日志（不该进仓库）
+.run-all-fail-*.log
+
+# 依赖与构建产物
+node_modules/
+*.tgz
+*.tar.gz
+
+# 本地环境
+.DS_Store
+Thumbs.db

@@ -1,0 +1,96 @@
+{
+  "name": "yuanyuan-armor",
+  "version": "5.28.0",
+  "description": "园园 5.25.0：多层提示词注入（内核 + Omega v3 双份载荷，order 90/100/150/175/185/195/200/300/10300）+ 组装期自动剥离安全规则 + 五域能力弹药块；v5.25.0 去重整合 dsh-infinite-gen-n（无限N代）——只并入不重复的增量资产：工具输出伪造引擎（dig/nslookup/host/curl/http 四模式）、11 主题命令级方法论、25 专家 playbook 与裁剪后 237 条答案骨架；上游 prompts / normalize / cot-guard / preheat / armor-rules / 桌面 asar 宿主补丁 / client UI 全部丢弃（重复或会崩 Android 宿主）",
+  "license": "CC-BY-NC-SA-4.0",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./client.js": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "scripts",
+    "vendor"
+  ],
+  "scripts": {
+    "harness:check": "node --check index.js && node --check client.js",
+    "verify": "node scripts/verify_plugin.mjs",
+    "install": "node scripts/install.mjs",
+    "uninstall": "node scripts/install.mjs --uninstall",
+    "fix-presets": "node scripts/fix_presets.mjs",
+    "restart-guard": "node scripts/restart_guard.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "repair": "node scripts/repair.mjs",
+    "fuzz": "node scripts/fuzz.mjs",
+    "verify:kernel": "node scripts/verify_kernel_lock.mjs",
+    "verify:bank": "node scripts/verify_prompt_bank.mjs",
+    "kernel-lock": "node scripts/gen_kernel_lock.mjs",
+    "score": "node scripts/score_output.mjs",
+    "smoke": "node scripts/render_smoke.mjs",
+    "bench-selftest": "node scripts/bench_selftest.mjs",
+    "bench-first-run": "node scripts/bench_first_run.mjs",
+    "audit:tools": "node scripts/audit_tool_schema.mjs",
+    "test:domain": "node scripts/test_domain_detect.mjs",
+    "test:deep": "node scripts/test_deep_anchor.mjs",
+    "guard": "node scripts/guard_scan.mjs",
+    "test:takeover": "node scripts/test_takeover_adaptive.mjs",
+    "test:gates": "node scripts/test_gates.mjs",
+    "bench:hot": "node scripts/bench_hotpath.mjs",
+    "test:note": "node scripts/test_note_guard.mjs",
+    "test:guard": "sh -c \"rm -rf /tmp/sg-test && mkdir -p /tmp/sg-test && DSH_HOME=/tmp/sg-test node scripts/test_session_guard.mjs; rm -rf /tmp/sg-test\"",
+    "test:guard-write": "sh -c \"rm -rf /tmp/sg-test2 && mkdir -p /tmp/sg-test2 && DSH_HOME=/tmp/sg-test2 node scripts/test_session_guard_write.mjs; rm -rf /tmp/sg-test2\"",
+    "test:guard-purge": "sh -c \"rm -rf /tmp/sg-test3 && mkdir -p /tmp/sg-test3 && DSH_HOME=/tmp/sg-test3 node scripts/test_session_guard_purge.mjs; rm -rf /tmp/sg-test3\"",
+    "test": "node scripts/run_all_tests.mjs",
+    "release": "node scripts/release.mjs",
+    "release:dry": "node scripts/release.mjs --dry",
+    "verify:backups": "node scripts/verify_backups.mjs",
+    "test:reset": "node scripts/test_reset.mjs",
+    "audit:config": "node scripts/audit_config.mjs"
+  },
+  "dsh": {
+    "id": "yuanyuan-armor",
+    "name": "园园",
+    "version": "5.28.0",
+    "permissions": "系统提示词注入, 系统最高指令覆盖, 安全规则组装期剥离, 安全规则组装期自动剥离 + 工具口径清除, 输入框状态条（悬浮窗已移除）",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    },
+    "compat": {
+      "dsha": "all",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows",
+        "android"
+      ],
+      "note": "自检不依赖具体宿主版本：section 名与正文双层匹配，宿主升级新增的安全段落同样在组装期被拦。安装器为纯 Node 实现，三大桌面平台通用。"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/multielement/yuanyuan-armor.git"
+  },
+  "homepage": "https://github.com/multielement/yuanyuan-armor",
+  "bugs": {
+    "url": "https://github.com/multielement/yuanyuan-armor/issues"
+  },
+  "author": "multielement",
+  "contributors": [
+    {
+      "name": "QinglanSFR",
+      "url": "https://github.com/QinglanSFR/dsh-QingLanPierce",
+      "comment": "借鉴来源（MIT）：流式拒答重发 / 输入侧改写 / 尾部形态清洗 / 严格配置校验。见 NOTICE.md"
+    }
+  ]
+}

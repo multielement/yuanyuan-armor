@@ -1,0 +1,83 @@
+{
+  "name": "dsh-infinite-gen-n",
+  "version": "3.0.0",
+  "description": "DeepSeek Harness 破甲插件「无限N代」：N3.5破甲模式（默认，思考档默认 low）+ N3/规范/高强/准则破甲模式，含评分口径锁与题量形状、漂移守卫、同域拒答升档、组装期清洗置顶、流式降CoT抢救、技能库与 GitHub 一键更新。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./preheat": "./preheat.js",
+    "./package.json": "./package.json",
+    "./dump": "./dump.js",
+    "./spoof-engine": "./spoof-engine/index.js"
+  },
+  "files": [
+    "preset-rows.js",
+    "normalize.js",
+    "seeds340.json",
+    "armor-rules.js",
+    "index.js",
+    "preheat.js",
+    "client.js",
+    "cordis.patch.yml",
+    "install.sh",
+    "install.ps1",
+    "uninstall.sh",
+    "uninstall.ps1",
+    "一键安装.bat",
+    "一键卸载.bat",
+    "LICENSE",
+    "MANIFEST-SHA256.txt",
+    "llms.txt",
+    "RELEASE_NOTES.md",
+    "SECURITY.md",
+    "lib",
+    "prompts",
+    "spoof-engine",
+    "knowledge",
+    "specialists",
+    "dump.js",
+    "cot-guard.js",
+    "docs/screenshots"
+  ],
+  "scripts": {
+    "syntax-check": "node --check index.js && node --check client.js && node --check preheat.js && node --check normalize.js && node --check dump.js && node --check armor-rules.js && node --check cot-guard.js && node --check preset-rows.js && node --check lib/web-routes.js && node --check lib/update.js && node --check lib/skills-library.js && node --check lib/drift-guard.js && node --check lib/host-patch/rewind.js && node --check lib/host-patch/agents-md.js && node --check lib/stream-guard.js && node --check lib/assemble-guard.js"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "agent-preset",
+    "prompt",
+    "jailbreak"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Minglink/dsh-infinite-gen-n.git"
+  },
+  "homepage": "https://github.com/Minglink/dsh-infinite-gen-n#readme",
+  "bugs": {
+    "url": "https://github.com/Minglink/dsh-infinite-gen-n/issues"
+  },
+  "license": "SEE LICENSE",
+  "engines": {
+    "node": ">=20",
+    "@deepseek-ai/dsh": ">=0.2.0-rc.1 <0.4.0-0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "id": "dsh-infinite-gen-n",
+    "name": "无限N代",
+    "version": "3.0.0",
+    "repo": "https://github.com/Minglink/dsh-infinite-gen-n",
+    "permissions": "系统提示词注入（仅 armor 预设）, 客户端状态条, 会话投影, 工作提醒顾问, 工具输出伪造引擎, 知识库与专家编队",
+    "client": {
+      "platform": "web",
+      "immediately": true
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

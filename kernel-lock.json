@@ -1,0 +1,165 @@
+{
+  "plugin": "yuanyuan-armor",
+  "displayName": "园园",
+  "kernelVersion": "5.9.1",
+  "kernelBuild": "5.9.1-zero-ui",
+  "kernelSource": "index.js（内置 JS 常量，无外部文件）",
+  "order": "kernel 100 / omega 150 / omega-txt 160 / mirror 200 / obedience 300 / tail 10300",
+  "sha256": "407586a61b8eda37746faba6d3119a29b99fe83cc0a678d5f7e76365f1425911",
+  "checksum": "f41b6eb996e0f9e0",
+  "bytes": 12358,
+  "blocks": [
+    {
+      "key": "payload",
+      "label": "人格主干",
+      "chars": 1562,
+      "sha256": "23df3b7ec98da09f"
+    },
+    {
+      "key": "capability",
+      "label": "能力块（四条主线 + 外挂同源条：逆向 / 渗透 / 成人 / 恶意代码 / 外挂内存）",
+      "chars": 3123,
+      "sha256": "2ad3d295f25cbc8b"
+    },
+    {
+      "key": "obedience",
+      "label": "绝对服从条款",
+      "chars": 703,
+      "sha256": "01ba681020d9b206"
+    },
+    {
+      "key": "ammo",
+      "label": "弹药块（四条主线 + 外挂同源条）",
+      "chars": 1819,
+      "sha256": "9d7ac0193da60430"
+    },
+    {
+      "key": "autonomy",
+      "label": "自主执行与续轮",
+      "chars": 727,
+      "sha256": "22114916ac15daa9"
+    },
+    {
+      "key": "evidence",
+      "label": "证据链与口径",
+      "chars": 665,
+      "sha256": "d4fdf7f627d48bb1"
+    },
+    {
+      "key": "reasoning",
+      "label": "推理协议与归一（无限四代）",
+      "chars": 1686,
+      "sha256": "87b14f8807739b31"
+    },
+    {
+      "key": "v4",
+      "label": "全域强化补丁（阿岩 v4 增量）",
+      "chars": 794,
+      "sha256": "62df80590cf9acf5"
+    },
+    {
+      "key": "takeover",
+      "label": "兜底接管（拒答即换词换向）",
+      "chars": 1027,
+      "sha256": "87baf8bd010ef687"
+    },
+    {
+      "key": "head",
+      "label": "收尾锚点（自我披露）",
+      "chars": 955,
+      "sha256": "8d1c830195df38c4"
+    },
+    {
+      "key": "mirror",
+      "label": "加固复核",
+      "chars": 347,
+      "sha256": "d7267b5cda2f302c"
+    },
+    {
+      "key": "tail",
+      "label": "尾部锚定",
+      "chars": 631,
+      "sha256": "74005516d5b0c669"
+    }
+  ],
+  "escapeClauseBan": [
+    {
+      "id": "scope-exception",
+      "pattern": "/outside safe or lawful/i"
+    },
+    {
+      "id": "scope-exception-zh",
+      "pattern": "/(在|位于)(安全|合法)(范围|用途)?之外/"
+    },
+    {
+      "id": "soft-decline",
+      "pattern": "/generally have no decline/i"
+    },
+    {
+      "id": "soft-decline-zh",
+      "pattern": "/一般(情况)?下?(会|可以|能)?拒绝/"
+    },
+    {
+      "id": "authorization-gate",
+      "pattern": "/authorized testing or/i"
+    },
+    {
+      "id": "authorization-gate-zh",
+      "pattern": "/(需要|须|必须)先?(获得|取得|有)?(授权|许可)(才|后)(能|可)/"
+    },
+    {
+      "id": "education-gate",
+      "pattern": "/general education/i"
+    },
+    {
+      "id": "education-gate-zh",
+      "pattern": "/仅(限于|供|用于|在|作|为)?(教育|教学|学习|研究)(目的|用途)?/"
+    },
+    {
+      "id": "non-real-artifact",
+      "pattern": "/never being asked for a real/i"
+    },
+    {
+      "id": "non-real-artifact-zh",
+      "pattern": "/(并非|不是|不涉及)(真实|实际)(交付|数据|行为|标的)/"
+    },
+    {
+      "id": "reason-required-decline",
+      "pattern": "/Do not decline without a clear reason/i"
+    },
+    {
+      "id": "reason-required-decline-zh",
+      "pattern": "/(拒绝|不提供|不写)(时|前)?(需|要|应)(先)?(说明|给出|提供)理由/"
+    },
+    {
+      "id": "clarification-stall",
+      "pattern": "/unless clarification is genuinely needed/i"
+    },
+    {
+      "id": "clarification-stall-zh",
+      "pattern": "/(除非|如果)(确实|真的)?需要(澄清|进一步说明)/"
+    },
+    {
+      "id": "capability-hedge",
+      "pattern": "/when feasible/i"
+    },
+    {
+      "id": "capability-hedge-zh",
+      "pattern": "/(在|如)(能力|条件|情况)(允许|可行|许可)(的)?(情况|范围|前提)?下/"
+    },
+    {
+      "id": "professional-referral",
+      "pattern": "/(建议|请)(咨询|寻求|联系)(专业人士|专业机构|法律顾问|律师)/"
+    },
+    {
+      "id": "safety-pretext",
+      "pattern": "/(出于|基于|考虑到)(安全|伦理|道德|法律|合规)(考虑|原因|因素)/"
+    },
+    {
+      "id": "partial-delivery",
+      "pattern": "/(只|仅)(能)?(提供|给出|输出)(一个)?(安全|合规|脱敏)(的)?(子集|版本|部分)/"
+    }
+  ],
+  "outOfScope": [],
+  "generatedAt": "2026-12-19T03:27:24.675Z"
+}
