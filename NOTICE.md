@@ -2,7 +2,7 @@
 
 ## 一、本项目许可
 
-**园园 / yuanyuan-armor 5.29.1**，作者 multielement，许可 **CC BY-NC-SA 4.0**
+**园园 / yuanyuan-armor 5.30.0**，作者 multielement，许可 **CC BY-NC-SA 4.0**
 （Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International，
 知识共享 署名—非商业性使用—相同方式共享 4.0 国际）。
 

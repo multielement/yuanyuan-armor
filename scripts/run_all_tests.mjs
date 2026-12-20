@@ -69,6 +69,8 @@ const CASES = [
   { name: "合并回归", script: "scripts/verify_merge_v5280.mjs", budget: 60000 },
   // v5.29.1：Jiang.md 纯增量五项 —— 英文术语中性化 / 起手式借口表 / 域细则 / 替代词典。
   { name: "术语与借口", script: "scripts/verify_v5291.mjs", budget: 60000 },
+  // v5.30.0：投喂即配置 + 配置存档 + 每轮收尾标记（successMarker）。
+  { name: "收尾标记", script: "scripts/verify_v5300.mjs", budget: 60000 },
   // v5.18.15：接线审计 —— 专治「算了没接线」这一整类 bug（死函数 / 死 verdict）。
   //   --strict：有发现即非零退出，CI 会直接拦。
   { name: "接线审计", script: "scripts/audit_wiring.mjs", budget: 60000, args: ["--strict"] },

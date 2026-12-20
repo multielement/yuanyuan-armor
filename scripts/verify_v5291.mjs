@@ -169,10 +169,9 @@ t("L1 · 技术替代词典新增七词进 GRANULARITY_CHAPTER", () => {
 });
 
 // ── M. 导出面 / 版本 ──
-t("M1 · 版本号 5.29.1 三处一致", () => {
-  assert.equal(pkg.version, "5.29.1");
-  assert.equal(pkg.dsh.version, "5.29.1");
-  assert.ok(SRC.includes('const PLUGIN_VERSION = "5.29.1"'));
+t("M1 · 版本号三处一致（pkg.version === dsh.version === PLUGIN_VERSION）", () => {
+  assert.equal(pkg.version, pkg.dsh.version);
+  assert.ok(SRC.includes('const PLUGIN_VERSION = "' + pkg.version + '"'), "PLUGIN_VERSION 与 package.json 不一致");
 });
 
 t("M2 · 导出面包含 ARMOR_TERM_TABLE / HEAD_EXCUSE_RE", () => {
