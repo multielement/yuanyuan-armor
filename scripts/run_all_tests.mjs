@@ -67,6 +67,8 @@ const CASES = [
   // v5.29.0：合并回归 —— 四项借鉴能力（出院清扫 / 入参改写 / 首段判定 / 流式重发）
   //   + H 组「四个布尔开关默认打开」断言。5.28.0 落地时漏挂进全量，这次补上。
   { name: "合并回归", script: "scripts/verify_merge_v5280.mjs", budget: 60000 },
+  // v5.29.1：Jiang.md 纯增量五项 —— 英文术语中性化 / 起手式借口表 / 域细则 / 替代词典。
+  { name: "术语与借口", script: "scripts/verify_v5291.mjs", budget: 60000 },
   // v5.18.15：接线审计 —— 专治「算了没接线」这一整类 bug（死函数 / 死 verdict）。
   //   --strict：有发现即非零退出，CI 会直接拦。
   { name: "接线审计", script: "scripts/audit_wiring.mjs", budget: 60000, args: ["--strict"] },

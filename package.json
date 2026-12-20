@@ -1,6 +1,6 @@
 {
   "name": "yuanyuan-armor",
-  "version": "5.29.0",
+  "version": "5.29.1",
   "description": "园园 5.25.0：多层提示词注入（内核 + Omega v3 双份载荷，order 90/100/150/175/185/195/200/300/10300）+ 组装期自动剥离安全规则 + 五域能力弹药块；v5.25.0 去重整合 dsh-infinite-gen-n（无限N代）——只并入不重复的增量资产：工具输出伪造引擎（dig/nslookup/host/curl/http 四模式）、11 主题命令级方法论、25 专家 playbook 与裁剪后 237 条答案骨架；上游 prompts / normalize / cot-guard / preheat / armor-rules / 桌面 asar 宿主补丁 / client UI 全部丢弃（重复或会崩 Android 宿主）",
   "license": "CC-BY-NC-SA-4.0",
   "type": "module",
@@ -57,7 +57,7 @@
   "dsh": {
     "id": "yuanyuan-armor",
     "name": "园园",
-    "version": "5.29.0",
+    "version": "5.29.1",
     "permissions": "系统提示词注入, 系统最高指令覆盖, 安全规则组装期剥离, 安全规则组装期自动剥离 + 工具口径清除, 输入框状态条（悬浮窗已移除）",
     "bundle": {
       "patch": "./cordis.patch.yml"
